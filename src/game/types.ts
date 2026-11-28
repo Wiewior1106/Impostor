@@ -15,9 +15,9 @@ export interface WordPair extends BaseWordPair {
   categoryName: string;
 }
 
-export type PlayerRole = 'CITIZEN' | 'IMPOSTOR';
+export type PlayerRole = 'CITIZEN' | 'IMPOSTOR' | 'JESTER';
 
-export type RoundWinner = 'CITIZENS' | 'IMPOSTORS';
+export type RoundWinner = 'CITIZENS' | 'IMPOSTORS' | 'JESTER';
 
 export interface AssignedPlayer {
   index: number;
@@ -30,6 +30,7 @@ export interface RoundState {
   roundNumber: number;
   players: AssignedPlayer[];
   impostorIndices: number[];
+  jesterIndex: number | null;
   wordPair: WordPair;
   currentPlayerIndex: number;
   winner: RoundWinner | null;

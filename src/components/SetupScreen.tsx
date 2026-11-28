@@ -1,4 +1,4 @@
-import { ArrowLeft, Layers, Minus, Play, Plus, RotateCcw, ShieldAlert, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, Layers, Minus, Play, Plus, RotateCcw, ShieldAlert, Sparkles, Trophy, Users } from 'lucide-react';
 import { MAX_PLAYERS, MIN_PLAYERS, getMaxImpostors } from '../game/engine';
 import type { CategoryDefinition } from '../game/types';
 
@@ -8,12 +8,14 @@ interface SetupScreenProps {
   activeWordCount: number;
   playerCount: number;
   impostorCount: number;
+  jesterEnabled: boolean;
   playerNames: string[];
   playerScores: number[];
   onToggleCategory: (categoryId: string) => void;
   onSelectAllCategories: () => void;
   onChangePlayerCount: (next: number) => void;
   onChangeImpostorCount: (next: number) => void;
+  onToggleJester: () => void;
   onChangePlayerName: (index: number, value: string) => void;
   onClearPlayerNames: () => void;
   onResetScores: () => void;
@@ -27,12 +29,14 @@ export function SetupScreen({
   activeWordCount,
   playerCount,
   impostorCount,
+  jesterEnabled,
   playerNames,
   playerScores,
   onToggleCategory,
   onSelectAllCategories,
   onChangePlayerCount,
   onChangeImpostorCount,
+  onToggleJester,
   onChangePlayerName,
   onClearPlayerNames,
   onResetScores,
@@ -40,7 +44,7 @@ export function SetupScreen({
   onBack,
 }: SetupScreenProps) {
   const maxImpostors = getMaxImpostors(playerCount);
-  const citizenCount = playerCount - impostorCount;
+  const citizenCount = Math.max(1, playerCount - impostorCount - (jesterEnabled ? 1 : 0));
   const hasAnyCustomName = playerNames
     .slice(0, playerCount)
     .some((n) => n.trim().length > 0);
@@ -165,6 +169,50 @@ export function SetupScreen({
             </div>
           </section>
         </div>
+
+        {/* Optional Jester Role Toggle */}
+        <section
+          aria-labelledby="jester-role-heading"
+          className="rounded-2xl bg-[#131722] border border-white/8 p-3.5 flex items-center justify-between gap-3"
+        >
+          <div className="flex items-start gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0 mt-0.5">
+              <Sparkles className="w-4 h-4 text-violet-400" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h2 id="jester-role-heading" className="text-sm font-bold text-white">
+                  Rola Jester
+                </h2>
+                <span className="text-[11px] font-medium text-slate-400">
+                  (opcjonalna)
+                </span>
+              </div>
+              <p className="text-xs text-slate-400 leading-snug mt-0.5">
+                Dostaje normalne hasło i wygrywa (+50 pkt), gdy zostanie przegłosowany.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={jesterEnabled}
+            aria-labelledby="jester-role-heading"
+            onClick={onToggleJester}
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
+              jesterEnabled
+                ? 'bg-violet-600 border-violet-400/60'
+                : 'bg-[#090B10] border-white/15'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                jesterEnabled ? 'translate-x-6' : 'translate-x-1'
+              }`}
+            />
+          </button>
+        </section>
 
         {/* Category Selection */}
         <section

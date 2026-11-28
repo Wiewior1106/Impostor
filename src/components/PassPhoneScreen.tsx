@@ -1,4 +1,4 @@
-import { ArrowRight, Eye, EyeOff, KeyRound, ShieldAlert, Smartphone } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, KeyRound, ShieldAlert, Smartphone, Sparkles } from 'lucide-react';
 import type { AssignedPlayer } from '../game/types';
 
 interface PassPhoneScreenProps {
@@ -21,6 +21,7 @@ export function PassPhoneScreen({
   onAbortToMenu,
 }: PassPhoneScreenProps) {
   const isImpostor = player.role === 'IMPOSTOR';
+  const isJester = player.role === 'JESTER';
   const isLastPlayer = player.index === totalPlayers - 1;
 
   return (
@@ -87,6 +88,8 @@ export function PassPhoneScreen({
               className={`card-face card-face-back absolute inset-0 rounded-3xl p-5 flex flex-col items-center justify-center text-center shadow-2xl border ${
                 isImpostor
                   ? 'bg-[#1D1016] border-rose-500/45'
+                  : isJester
+                  ? 'bg-[#171124] border-violet-500/45'
                   : 'bg-[#0F1B18] border-emerald-500/40'
               }`}
             >
@@ -110,6 +113,27 @@ export function PassPhoneScreen({
                     </div>
                     <p className="text-xs text-rose-200/85 leading-relaxed max-w-[28ch]">
                       Nie znasz głównego hasła Obywateli. Blefuj i dopasuj skojarzenia do rozmowy!
+                    </p>
+                  </>
+                ) : isJester ? (
+                  <>
+                    <div className="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/35 flex items-center justify-center mb-3">
+                      <Sparkles className="w-6 h-6 text-violet-400" />
+                    </div>
+                    <div className="text-sm font-bold tracking-wide text-violet-400 mb-0.5">
+                      Twoja rola: Jester
+                    </div>
+                    <div className="text-xs text-slate-400 mb-2">
+                      Tajne hasło rundy:
+                    </div>
+                    <div
+                      data-testid="secret-word"
+                      className="text-3xl font-extrabold text-white mb-3 break-words max-w-full"
+                    >
+                      {player.word}
+                    </div>
+                    <p className="text-xs text-violet-200/85 leading-relaxed max-w-[29ch]">
+                      Znasz normalne hasło, ale Twój cel to zostać przegłosowanym przez innych (+50 pkt)!
                     </p>
                   </>
                 ) : (

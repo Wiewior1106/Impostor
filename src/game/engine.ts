@@ -10,12 +10,14 @@ export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 12;
 export const POINTS_IMPOSTOR_WIN = 100;
 export const POINTS_CITIZEN_WIN = 50;
+export const POINTS_JESTER_WIN = 50;
 
 export const STORAGE_KEYS = {
   selectedCategories: 'impostor_tajne_haslo_categories_v1',
   playerNames: 'impostor_tajne_haslo_player_names_v1',
   playerCount: 'impostor_tajne_haslo_player_count_v1',
   impostorCount: 'impostor_tajne_haslo_impostor_count_v1',
+  jesterEnabled: 'impostor_tajne_haslo_jester_enabled_v1',
   playerScores: 'impostor_tajne_haslo_player_scores_v1',
   muted: 'impostor_tajne_haslo_muted_v1',
 } as const;
@@ -148,6 +150,7 @@ export function createRound(params: {
   roundNumber: number;
   playerNames: readonly string[];
   impostorCount?: number;
+  jesterEnabled?: boolean;
   pool: readonly WordPair[];
   usedPairIds: readonly string[];
   lastPairId?: string | null;
@@ -161,6 +164,7 @@ export function createRound(params: {
     roundNumber,
     playerNames,
     impostorCount = 1,
+    jesterEnabled = false,
     pool,
     usedPairIds,
     lastPairId = null,
@@ -183,13 +187,40 @@ export function createRound(params: {
   );
   const impostorSet = new Set(impostorIndices);
 
+  let jesterIndex: number | null = null;
+  if (jesterEnabled) {
+    const candidates = Array.from(
+      { length: resolvedNames.length },
+      (_, i) => i
+    ).filter((i) => !impostorSet.has(i));
+    if (candidates.length > 0) {
+      const randVal = Math.min(0.9999999, Math.max(0, rng()));
+      jesterIndex = candidates[Math.floor(randVal * candidates.length)];
+    }
+  }
+
   const players: AssignedPlayer[] = resolvedNames.map((name, index) => {
-    const isImpostor = impostorSet.has(index);
+    if (impostorSet.has(index)) {
+      return {
+        index,
+        name,
+        role: 'IMPOSTOR',
+        word: pair.hasloImpostora,
+      };
+    }
+    if (jesterIndex === index) {
+      return {
+        index,
+        name,
+        role: 'JESTER',
+        word: pair.hasloGraczy,
+      };
+    }
     return {
       index,
       name,
-      role: isImpostor ? 'IMPOSTOR' : 'CITIZEN',
-      word: isImpostor ? pair.hasloImpostora : pair.hasloGraczy,
+      role: 'CITIZEN',
+      word: pair.hasloGraczy,
     };
   });
 
@@ -198,6 +229,7 @@ export function createRound(params: {
       roundNumber,
       players,
       impostorIndices,
+      jesterIndex,
       wordPair: pair,
       currentPlayerIndex: 0,
       winner: null,
@@ -222,6 +254,8 @@ export function applyRoundPoints(
       next[player.index] += POINTS_IMPOSTOR_WIN;
     } else if (winner === 'CITIZENS' && player.role === 'CITIZEN') {
       next[player.index] += POINTS_CITIZEN_WIN;
+    } else if (winner === 'JESTER' && player.role === 'JESTER') {
+      next[player.index] += POINTS_JESTER_WIN;
     }
   }
 

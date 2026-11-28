@@ -148,3 +148,31 @@ test('applyRoundPoints awards +100 to winning impostors and +50 to winning citiz
     assert.equal(afterCitizenWin[idx], p.role === 'IMPOSTOR' ? 100 : 50);
   });
 });
+
+test('createRound assigns optional JESTER with normal citizen word and awards +50 only to Jester on win', () => {
+  const pool = buildPoolFromCategories(SAMPLE_CATEGORIES);
+  const { round } = createRound({
+    roundNumber: 1,
+    playerNames: ['Ala', 'Bartek', 'Celina', 'Dawid'],
+    impostorCount: 1,
+    jesterEnabled: true,
+    pool,
+    usedPairIds: [],
+    rng: () => 0.4,
+  });
+
+  const impostors = round.players.filter((p) => p.role === 'IMPOSTOR');
+  const jesters = round.players.filter((p) => p.role === 'JESTER');
+  const citizens = round.players.filter((p) => p.role === 'CITIZEN');
+
+  assert.equal(impostors.length, 1);
+  assert.equal(jesters.length, 1);
+  assert.equal(citizens.length, 2);
+  assert.equal(round.jesterIndex, jesters[0].index);
+  assert.equal(jesters[0].word, round.wordPair.hasloGraczy);
+
+  const afterJesterWin = applyRoundPoints([0, 0, 0, 0], round.players, 'JESTER');
+  round.players.forEach((p, idx) => {
+    assert.equal(afterJesterWin[idx], p.role === 'JESTER' ? 50 : 0);
+  });
+});

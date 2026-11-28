@@ -6,6 +6,7 @@ interface DiscussionScreenProps {
   roundNumber: number;
   players: AssignedPlayer[];
   impostorCount: number;
+  hasJester: boolean;
   onRevealImpostor: () => void;
   onAbortToMenu: () => void;
 }
@@ -14,6 +15,7 @@ export function DiscussionScreen({
   roundNumber,
   players,
   impostorCount,
+  hasJester,
   onRevealImpostor,
   onAbortToMenu,
 }: DiscussionScreenProps) {
@@ -35,6 +37,12 @@ export function DiscussionScreen({
           <span>
             {impostorCount} {impostorCount === 1 ? 'Impostor' : 'Impostorów'}
           </span>
+          {hasJester && (
+            <>
+              <span className="mx-1.5 text-slate-600" aria-hidden="true">·</span>
+              <span className="text-violet-400">Jester</span>
+            </>
+          )}
         </div>
 
         <button
@@ -57,6 +65,7 @@ export function DiscussionScreen({
         <p className="text-sm text-slate-300 leading-relaxed max-w-[34ch] mb-6">
           Wszyscy sprawdzili już swoje karty. Podawajcie po kolei skojarzenia,
           rozmawiajcie bez presji czasu i wspólnie wskażcie osobę podejrzaną o bycie Impostorem.
+          {hasJester && ' Uważajcie też na Jestera, który chce zostać przegłosowany!'}
         </p>
 
         {/* Players Roster Reminder */}

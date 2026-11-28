@@ -38,105 +38,110 @@ export const BAZA_HASEL: CategoryDefinition[] = [
         id: 'cat-1',
     nazwa: 'Jedzenie i Picie',
     hasla: [
-      { hasloGraczy: 'Pizza', hasloImpostora: 'placek' },
-      { hasloGraczy: 'Sushi', hasloImpostora: 'ryba' },
-      { hasloGraczy: 'Kebab', hasloImpostora: 'sos' },
-      { hasloGraczy: 'Rosół', hasloImpostora: 'pomidorowa' },
-      { hasloGraczy: 'Ziemniaki', hasloImpostora: 'koperek' },
-      { hasloGraczy: 'Schabowy', hasloImpostora: 'panierka' },
-      { hasloGraczy: 'Pączek', hasloImpostora: 'tłusty' },
-      { hasloGraczy: 'Kawa', hasloImpostora: 'perbata' },
-      { hasloGraczy: 'Coca-Cola', hasloImpostora: 'pepsi' },
-      { hasloGraczy: 'Naleśniki', hasloImpostora: 'placki ziemniaczane' },
-      { hasloGraczy: 'Sernik', hasloImpostora: 'szarlotka' },
-      { hasloGraczy: 'Tosty', hasloImpostora: 'kanapki' },
-      { hasloGraczy: 'Ramen', hasloImpostora: 'zupa chińska' },
-      { hasloGraczy: 'Arbuz', hasloImpostora: 'melon' },
-      { hasloGraczy: 'Ogórek kiszony', hasloImpostora: 'kapusta kiszona' },
-      { hasloGraczy: 'Masło orzechowe', hasloImpostora: 'nutella' },
-      { hasloGraczy: 'Popcorn', hasloImpostora: 'nachosy' },
-      { hasloGraczy: 'Lemoniada', hasloImpostora: 'cytryna' },
-      { hasloGraczy: 'Kaszanka', hasloImpostora: 'krew' },
+      { hasloGraczy: 'Pizza', hasloImpostora: 'Placek' },
+      { hasloGraczy: 'Sushi', hasloImpostora: 'Ryba' },
+      { hasloGraczy: 'Kebab', hasloImpostora: 'Sos' },
+      { hasloGraczy: 'Rosół', hasloImpostora: 'Kostka' },
+      { hasloGraczy: 'Ziemniaki', hasloImpostora: 'Koperek' },
+      { hasloGraczy: 'Schabowy', hasloImpostora: 'Panierka' },
+      { hasloGraczy: 'Pączek', hasloImpostora: 'Tłusty' },
+      { hasloGraczy: 'Kawa', hasloImpostora: 'Czarna' },
+      { hasloGraczy: 'Coca-Cola', hasloImpostora: 'Whisky' },
+      { hasloGraczy: 'Naleśniki', hasloImpostora: 'Placki ziemniaczane' },
+      { hasloGraczy: 'Sernik', hasloImpostora: 'Rodzynki' },
+      { hasloGraczy: 'Tosty', hasloImpostora: 'Ser' },
+      { hasloGraczy: 'Ramen', hasloImpostora: 'Zupka chińska' },
+      { hasloGraczy: 'Arbuz', hasloImpostora: 'Pestki' },
+      { hasloGraczy: 'Ogórek kiszony', hasloImpostora: 'Zagryzka' },
+      { hasloGraczy: 'Masło orzechowe', hasloImpostora: 'Uczulenie' },
+      { hasloGraczy: 'Popcorn', hasloImpostora: 'Sól' },
+      { hasloGraczy: 'Lemoniada', hasloImpostora: 'Tymbark' },
+      { hasloGraczy: 'Kaszanka', hasloImpostora: 'Krew' },
     ],
   },
   {
     id: 'cat-2',
     nazwa: 'Influencerzy',
     hasla: [
-      { hasloGraczy: 'Friz', hasloImpostora: 'dziki' },
-      { hasloGraczy: 'Wersow', hasloImpostora: 'maja' },
-      { hasloGraczy: 'Budda', hasloImpostora: 'loteria' },
-      { hasloGraczy: 'Książulo', hasloImpostora: 'pizza' },
-      { hasloGraczy: 'Wardęga', hasloImpostora: 'wilki' },
-      { hasloGraczy: 'PashaBiceps', hasloImpostora: 'wafel' },
+      { hasloGraczy: 'Friz', hasloImpostora: 'Dziki' },
+      { hasloGraczy: 'Wersow', hasloImpostora: 'Maja' },
+      { hasloGraczy: 'Budda', hasloImpostora: 'Loteria' },
+      { hasloGraczy: 'Książulo', hasloImpostora: 'Pizza' },
+      { hasloGraczy: 'Wardęga', hasloImpostora: 'Wilki' },
+      { hasloGraczy: 'PashaBiceps', hasloImpostora: 'Wafel' },
       { hasloGraczy: 'Bedoes', hasloImpostora: '1998' },
-      { hasloGraczy: 'Kizo', hasloImpostora: 'taxi' },
-      { hasloGraczy: 'Genzie', hasloImpostora: 'minionki' },
-      { hasloGraczy: 'Natsu', hasloImpostora: 'pilot' },
-      { hasloGraczy: 'Fagata', hasloImpostora: 'plan' },
-      { hasloGraczy: 'Wojtek Gola', hasloImpostora: 'bi' },
-      { hasloGraczy: 'Multi', hasloImpostora: 'plecak' },
-      { hasloGraczy: 'DisStream', hasloImpostora: 'mustang' },
-      { hasloGraczy: 'Szymool', hasloImpostora: 'malta' },
-      { hasloGraczy: 'Mortalcio', hasloImpostora: 'kinderki' },
+      { hasloGraczy: 'Kizo', hasloImpostora: 'Taxi' },
+      { hasloGraczy: 'Genzie', hasloImpostora: 'Minionki' },
+      { hasloGraczy: 'Natsu', hasloImpostora: 'Pilot' },
+      { hasloGraczy: 'Fagata', hasloImpostora: 'Plan' },
+      { hasloGraczy: 'Wojtek Gola', hasloImpostora: 'Bi' },
+      { hasloGraczy: 'Multi', hasloImpostora: 'Plecak' },
+      { hasloGraczy: 'DisStream', hasloImpostora: 'Mustang' },
+      { hasloGraczy: 'Szymool', hasloImpostora: 'Malta' },
+      { hasloGraczy: 'Mortalcio', hasloImpostora: 'Kinderki' },
+      { hasloGraczy: 'Sweety Fox', hasloImpostora: 'Lis' },
+      { hasloGraczy: 'Boonie Blue', hasloImpostora: 'Wiatraczki' },
     ],
   },
   {
     id: 'cat-3',
     nazwa: 'Gry',
     hasla: [
-      { hasloGraczy: 'Minecraft', hasloImpostora: 'smok' },
+      { hasloGraczy: 'Minecraft', hasloImpostora: 'Smok' },
       { hasloGraczy: 'Counter-Strike 2', hasloImpostora: '1.6' },
-      { hasloGraczy: 'GTA VI', hasloImpostora: 'kran' },
-      { hasloGraczy: 'Fortnite', hasloImpostora: 'kilof' },
-      { hasloGraczy: 'EA Sports FC (FIFA)', hasloImpostora: 'karty' },
-      { hasloGraczy: 'Among Us', hasloImpostora: 'impostor' },
-      { hasloGraczy: 'Roblox', hasloImpostora: 'historyjki' },
-      { hasloGraczy: 'brawl stars', hasloImpostora: 'legenda' },
-      { hasloGraczy: 'Farming Symulator 25', hasloImpostora: 'modhub' },
-      { hasloGraczy: 'Need for Speed', hasloImpostora: 'nitro' },
-      { hasloGraczy: 'Szachy', hasloImpostora: 'Warcaby' },
-      { hasloGraczy: 'Uno', hasloImpostora: 'blokada' },
+      { hasloGraczy: 'GTA VI', hasloImpostora: 'Kran' },
+      { hasloGraczy: 'Fortnite', hasloImpostora: 'Kilof' },
+      { hasloGraczy: 'EA Sports FC (FIFA)', hasloImpostora: 'Paczki' },
+      { hasloGraczy: 'Among Us', hasloImpostora: 'Impostor' },
+      { hasloGraczy: 'Roblox', hasloImpostora: 'Historyjki' },
+      { hasloGraczy: 'Brawl stars', hasloImpostora: 'Legenda' },
+      { hasloGraczy: 'Farming Symulator 25', hasloImpostora: 'Modhub' },
+      { hasloGraczy: 'Need for Speed', hasloImpostora: 'Nitro' },
+      { hasloGraczy: 'Szachy', hasloImpostora: 'Mat' },
+      { hasloGraczy: 'Uno', hasloImpostora: 'Blokada' },
     ],
   },
   {
     id: 'cat-4',
     nazwa: 'Miejsca i Podróże',
     hasla: [
-      { hasloGraczy: 'Szpital', hasloImpostora: 'Przychodnia' },
-      { hasloGraczy: 'Lotnisko', hasloImpostora: 'czolo' },
-      { hasloGraczy: 'Kino', hasloImpostora: 'Teatr' },
-      { hasloGraczy: 'Kościół', hasloImpostora: 'Cmentarz' },
-      { hasloGraczy: 'Galeria handlowa', hasloImpostora: 'Bazar' },
-      { hasloGraczy: 'Zakopane', hasloImpostora: 'oscypki' },
-      { hasloGraczy: 'Paryż', hasloImpostora: 'bagietka' },
-      { hasloGraczy: 'Turcja', hasloImpostora: 'przeszczep' },
-      { hasloGraczy: 'Las', hasloImpostora: 'ambona' },
-      { hasloGraczy: 'Fryzjer', hasloImpostora: 'barber' },
-      { hasloGraczy: 'Stacja benzynowa', hasloImpostora: 'bp' },
-      { hasloGraczy: 'Biblioteka', hasloImpostora: 'Księgarnia' },
+      { hasloGraczy: 'Szpital', hasloImpostora: 'TVN' },
+      { hasloGraczy: 'Lotnisko', hasloImpostora: 'Czolo' },
+      { hasloGraczy: 'Kino', hasloImpostora: 'Ekran' },
+      { hasloGraczy: 'Kościół', hasloImpostora: 'Cerkiew' },
+      { hasloGraczy: 'Galeria handlowa', hasloImpostora: 'Mobile Fox' },
+      { hasloGraczy: 'Zakopane', hasloImpostora: 'Oscypki' },
+      { hasloGraczy: 'Paryż', hasloImpostora: 'Bagietka' },
+      { hasloGraczy: 'Turcja', hasloImpostora: 'Przeszczep' },
+      { hasloGraczy: 'Las', hasloImpostora: 'Ambona' },
+      { hasloGraczy: 'Fryzjer', hasloImpostora: 'Maszynka' },
+      { hasloGraczy: 'Stacja benzynowa', hasloImpostora: 'Bp' },
+      { hasloGraczy: 'Biblioteka', hasloImpostora: 'Szkolna' },
       { hasloGraczy: 'Stadion piłkarski', hasloImpostora: 'PGE' },
       { hasloGraczy: 'Bank', hasloImpostora: 'Kantor' },
-      { hasloGraczy: 'Poczta', hasloImpostora: 'Paczkomat' },
-      { hasloGraczy: 'Apteka', hasloImpostora: 'Drogeria' },
-      { hasloGraczy: 'Kasyno', hasloImpostora: 'pieniadze' },
-      { hasloGraczy: 'Plaża', hasloImpostora: 'Molo' },
+      { hasloGraczy: 'Poczta', hasloImpostora: 'Koperta' },
+      { hasloGraczy: 'Apteka', hasloImpostora: 'Recepta' },
+      { hasloGraczy: 'Kasyno', hasloImpostora: 'Pieniadze' },
+      { hasloGraczy: 'Plaża', hasloImpostora: 'Kukurydza' },
+      { hasloGraczy: 'Meczet', hasloImpostora: 'Arabia Saudyjska' },
+      { hasloGraczy: 'Synagoga', hasloImpostora: 'Żydzi' },
+      
     ],
   },
   {
     id: 'cat-5',
     nazwa: 'Filmy, Seriale i Popkultura',
     hasla: [
-      { hasloGraczy: 'Shrek', hasloImpostora: 'toi toi' },
-      { hasloGraczy: 'Batman', hasloImpostora: 'ksiadz' },
-      { hasloGraczy: 'Spider-Man', hasloImpostora: 'pajak' },
-      { hasloGraczy: 'Titanic', hasloImpostora: 'lodowiec' },
-      { hasloGraczy: 'Szybcy i wściekli', hasloImpostora: 'tokio' },
-      { hasloGraczy: 'Kevin sam w domu', hasloImpostora: 'święta' },
+      { hasloGraczy: 'Shrek', hasloImpostora: 'Toi toi' },
+      { hasloGraczy: 'Batman', hasloImpostora: 'Ksiadz' },
+      { hasloGraczy: 'Spider-Man', hasloImpostora: 'Pajak' },
+      { hasloGraczy: 'Titanic', hasloImpostora: 'Lodowiec' },
+      { hasloGraczy: 'Szybcy i wściekli', hasloImpostora: 'Tokio' },
+      { hasloGraczy: 'Kevin sam w domu', hasloImpostora: 'Święta' },
       { hasloGraczy: 'Król Lew', hasloImpostora: 'Madagaskar' },
-      { hasloGraczy: 'SpongeBob', hasloImpostora: 'bikini' },
-      { hasloGraczy: 'Scooby-Doo', hasloImpostora: '' },
-      { hasloGraczy: 'Kuchenne rewolucje', hasloImpostora: 'talerze' },
+      { hasloGraczy: 'SpongeBob', hasloImpostora: 'Bikini' },
+      { hasloGraczy: 'Scooby-Doo', hasloImpostora: 'Chrupki' },
+      { hasloGraczy: 'Kuchenne rewolucje', hasloImpostora: 'Noze' },
       { hasloGraczy: 'Familiada', hasloImpostora: 'TVP2' },
     ],
   },
@@ -145,22 +150,22 @@ export const BAZA_HASEL: CategoryDefinition[] = [
     nazwa: 'Zawody i Przedmioty',
     hasla: [
       { hasloGraczy: 'Policjant', hasloImpostora: 'Denis Załecki' },
-      { hasloGraczy: 'Strażak', hasloImpostora: 'Ratownik medyczny' },
-      { hasloGraczy: 'Nauczyciel', hasloImpostora: 'korki' },
-      { hasloGraczy: 'Programista', hasloImpostora: 'program' },
-      { hasloGraczy: 'Prawnik', hasloImpostora: 'Sędzia' },
-      { hasloGraczy: 'Mechanik', hasloImpostora: 'Elektryk' },
-      { hasloGraczy: 'Ksiądz', hasloImpostora: 'batman' },
-      { hasloGraczy: 'Fotograf', hasloImpostora: 'Kamerzysta' },
-      { hasloGraczy: 'Weterynarz', hasloImpostora: 'zwierzeta' },
-      { hasloGraczy: 'Aktor', hasloImpostora: 'film' },
-      { hasloGraczy: 'iPhone', hasloImpostora: 'jablko' },
-      { hasloGraczy: 'Pralka', hasloImpostora: 'Zmywarka' },
-      { hasloGraczy: 'Odkurzacz', hasloImpostora: 'Mop' },
-      { hasloGraczy: 'Poduszka', hasloImpostora: 'Kołdra' },
-      { hasloGraczy: 'Zegarek', hasloImpostora: 'Bransoletka' },
-      { hasloGraczy: 'Świeczka', hasloImpostora: 'Latarka' },
-      { hasloGraczy: 'Klucze', hasloImpostora: 'Kłódka' },
+      { hasloGraczy: 'Strażak', hasloImpostora: 'Sam' },
+      { hasloGraczy: 'Nauczyciel', hasloImpostora: 'Korki' },
+      { hasloGraczy: 'Programista', hasloImpostora: 'Kod' },
+      { hasloGraczy: 'Prawnik', hasloImpostora: 'Marcin' },
+      { hasloGraczy: 'Mechanik', hasloImpostora: 'Garaż' },
+      { hasloGraczy: 'Ksiądz', hasloImpostora: 'Batman' },
+      { hasloGraczy: 'Fotograf', hasloImpostora: 'Wesele' },
+      { hasloGraczy: 'Weterynarz', hasloImpostora: 'Zwierzeta' },
+      { hasloGraczy: 'Aktor', hasloImpostora: 'Film' },
+      { hasloGraczy: 'iPhone', hasloImpostora: 'Jablko' },
+      { hasloGraczy: 'Pralka', hasloImpostora: 'Cocolino' },
+      { hasloGraczy: 'Odkurzacz', hasloImpostora: 'Ssacz' },
+      { hasloGraczy: 'Poduszka', hasloImpostora: 'Pióra' },
+      { hasloGraczy: 'Zegarek', hasloImpostora: 'Tarcza' },
+      { hasloGraczy: 'Świeczka', hasloImpostora: 'Zapachowa' },
+      { hasloGraczy: 'Klucze', hasloImpostora: 'Zamek' },
       { hasloGraczy: 'Powerbank', hasloImpostora: 'Ładowarka' },
     ],
   },
@@ -237,6 +242,14 @@ function loadSavedPlayerScores(): number[] {
   }
 }
 
+function loadSavedJesterEnabled(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.jesterEnabled) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function loadSavedMuted(): boolean {
   try {
     return localStorage.getItem(STORAGE_KEYS.muted) === 'true';
@@ -273,6 +286,9 @@ export default function App() {
   const [playerCount, setPlayerCount] = useState<number>(loadSavedPlayerCount);
   const [impostorCount, setImpostorCount] = useState<number>(() =>
     loadSavedImpostorCount(loadSavedPlayerCount())
+  );
+  const [jesterEnabled, setJesterEnabled] = useState<boolean>(
+    loadSavedJesterEnabled
   );
   const [playerNames, setPlayerNames] = useState<string[]>(loadSavedPlayerNames);
   const [playerScores, setPlayerScores] = useState<number[]>(loadSavedPlayerScores);
@@ -320,6 +336,14 @@ export default function App() {
       // ignore
     }
   }, [impostorCount]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.jesterEnabled, String(jesterEnabled));
+    } catch {
+      // ignore
+    }
+  }, [jesterEnabled]);
 
   useEffect(() => {
     try {
@@ -381,6 +405,7 @@ export default function App() {
         roundNumber: nextRoundNumber,
         playerNames: activeNames,
         impostorCount: safeImpostors,
+        jesterEnabled,
         pool: wordPool,
         usedPairIds,
         lastPairId,
@@ -392,7 +417,7 @@ export default function App() {
       setIsCardRevealed(false);
       setScreen('PASS_PHONE');
     },
-    [wordPool, playerCount, impostorCount, playerNames, usedPairIds, lastPairId]
+    [wordPool, playerCount, impostorCount, jesterEnabled, playerNames, usedPairIds, lastPairId]
   );
 
   const handleRevealCard = () => {
@@ -490,6 +515,7 @@ export default function App() {
           activeWordCount={wordPool.length}
           playerCount={playerCount}
           impostorCount={impostorCount}
+          jesterEnabled={jesterEnabled}
           playerNames={playerNames}
           playerScores={playerScores}
           onToggleCategory={handleToggleCategory}
@@ -507,6 +533,10 @@ export default function App() {
           onChangeImpostorCount={(next) => {
             soundFX.playTap();
             setImpostorCount(clampImpostorCount(next, playerCount));
+          }}
+          onToggleJester={() => {
+            soundFX.playTap();
+            setJesterEnabled((prev) => !prev);
           }}
           onChangePlayerName={(idx, val) => {
             setPlayerNames((prev) => {
@@ -560,6 +590,7 @@ export default function App() {
           roundNumber={round.roundNumber}
           players={round.players}
           impostorCount={round.impostorIndices.length}
+          hasJester={round.jesterIndex !== null}
           onRevealImpostor={handleRevealImpostor}
           onAbortToMenu={() => {
             soundFX.playTap();

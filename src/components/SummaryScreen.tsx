@@ -1,5 +1,5 @@
-import { Home, KeyRound, RefreshCw, Settings2, ShieldAlert, ShieldCheck, Trophy } from 'lucide-react';
-import { POINTS_CITIZEN_WIN, POINTS_IMPOSTOR_WIN } from '../game/engine';
+import { Home, KeyRound, RefreshCw, Settings2, ShieldAlert, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
+import { POINTS_CITIZEN_WIN, POINTS_IMPOSTOR_WIN, POINTS_JESTER_WIN } from '../game/engine';
 import type { RoundState, RoundWinner } from '../game/types';
 
 interface SummaryScreenProps {
@@ -28,6 +28,7 @@ export function SummaryScreen({
     .filter(Boolean);
   const multipleImpostors = impostors.length > 1;
   const impostorNamesText = impostors.map((p) => p.name).join(', ');
+  const jester = round.jesterIndex !== null ? round.players[round.jesterIndex] ?? null : null;
 
   const sortedStandings = [...round.players]
     .map((player) => {
@@ -37,6 +38,8 @@ export function SummaryScreen({
         delta = POINTS_IMPOSTOR_WIN;
       } else if (round.winner === 'CITIZENS' && player.role === 'CITIZEN') {
         delta = POINTS_CITIZEN_WIN;
+      } else if (round.winner === 'JESTER' && player.role === 'JESTER') {
+        delta = POINTS_JESTER_WIN;
       }
       return { player, total, delta };
     })
@@ -72,12 +75,30 @@ export function SummaryScreen({
           </div>
         </section>
 
+        {/* Jester Identity Card (if enabled this round) */}
+        {jester && (
+          <section
+            aria-label="Ujawniony Jester"
+            className="rounded-2xl bg-[#171124] border border-violet-500/40 p-3.5 text-center mb-3 shadow-lg"
+          >
+            <div className="text-xs font-bold tracking-wide text-violet-400 mb-0.5">
+              Jesterem był(a)
+            </div>
+            <div
+              data-testid="revealed-jester-name"
+              className="text-lg font-extrabold text-white break-words"
+            >
+              {jester.name}
+            </div>
+          </section>
+        )}
+
         {/* Word Pair Comparison (2 compact columns on phone) */}
         <div className="grid grid-cols-2 gap-2.5 mb-3.5">
           <div className="rounded-2xl bg-[#131722] border border-emerald-500/25 p-3.5">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 mb-1">
               <KeyRound className="w-3.5 h-3.5 shrink-0" />
-              <span>Obywatele</span>
+              <span>{jester ? 'Obywatele i Jester' : 'Obywatele'}</span>
             </div>
             <div
               data-testid="summary-citizen-word"
@@ -115,6 +136,8 @@ export function SummaryScreen({
               <span className="text-xs font-semibold text-amber-400 tabular-nums">
                 {round.winner === 'CITIZENS'
                   ? `Obywatele +${POINTS_CITIZEN_WIN}`
+                  : round.winner === 'JESTER'
+                  ? `Jester +${POINTS_JESTER_WIN}`
                   : `${multipleImpostors ? 'Impostorzy' : 'Impostor'} +${POINTS_IMPOSTOR_WIN}`}
               </span>
             )}
@@ -143,6 +166,17 @@ export function SummaryScreen({
                     : `Impostor (+${POINTS_IMPOSTOR_WIN})`}
                 </span>
               </button>
+
+              {jester && (
+                <button
+                  type="button"
+                  onClick={() => onAwardWinner('JESTER')}
+                  className="col-span-2 min-h-[46px] px-3 py-2 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-violet-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Sparkles className="w-4 h-4 text-violet-400 shrink-0" />
+                  <span>Jester przegłosowany (+{POINTS_JESTER_WIN})</span>
+                </button>
+              )}
             </div>
           )}
 
@@ -160,10 +194,18 @@ export function SummaryScreen({
                   <span className="text-slate-600" aria-hidden="true">·</span>
                   <span
                     className={`font-medium ${
-                      player.role === 'IMPOSTOR' ? 'text-rose-400' : 'text-emerald-400'
+                      player.role === 'IMPOSTOR'
+                        ? 'text-rose-400'
+                        : player.role === 'JESTER'
+                        ? 'text-violet-400'
+                        : 'text-emerald-400'
                     }`}
                   >
-                    {player.role === 'IMPOSTOR' ? 'Impostor' : 'Obywatel'}
+                    {player.role === 'IMPOSTOR'
+                      ? 'Impostor'
+                      : player.role === 'JESTER'
+                      ? 'Jester'
+                      : 'Obywatel'}
                   </span>
                 </div>
 

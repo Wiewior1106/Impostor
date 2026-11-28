@@ -11,14 +11,14 @@ const RULE_STEPS = [
     title: 'Cel gry',
     icon: ShieldCheck,
     accent: 'text-emerald-400',
-    body: 'Większość graczy to Obywatele, którzy znają to samo Tajne Hasło. Wśród nich ukrywa się jeden lub kilku Impostorów. Zadaniem Obywateli jest zdemaskowanie oszustów, a zadaniem Impostorów — wtopienie się w rozmowę.',
+    body: 'Większość graczy to Obywatele, którzy znają to samo Tajne Hasło. Wśród nich ukrywa się jeden lub kilku Impostorów, a opcjonalnie także Jester. Obywatele chcą wykryć Impostora, Impostorzy próbują nie dać się złapać, a Jester próbuje zostać przegłosowany.',
   },
   {
     step: '02',
     title: 'Role w rundzie',
     icon: UserX,
     accent: 'text-rose-400',
-    body: 'Na początku rundy aplikacja losuje jedną parę słów. Obywatele otrzymują główne hasło. Wylosowani Impostorzy widzą informację o swojej roli oraz inne, zbliżone tematycznie słowo lub podpowiedź.',
+    body: 'Obywatele dostają główne hasło rundy. Impostorzy widzą informację o swojej roli i inne, zbliżone słowo. Jeśli włączysz opcjonalną rolę Jestera, wylosowany gracz otrzymuje normalne hasło Obywateli, lecz gra sam na siebie — wygrywa, gdy grupa wytypuje właśnie jego.',
   },
   {
     step: '03',
@@ -39,14 +39,14 @@ const RULE_STEPS = [
     title: 'Głosowanie i odkrycie',
     icon: Vote,
     accent: 'text-amber-300',
-    body: 'Wspólnie wskażcie osobę lub osoby podejrzane o bycie Impostorem, a następnie naciśnijcie „Odkryj Impostora” i potwierdźcie wybór, aby sprawdzić, kto miał rację.',
+    body: 'Wspólnie wskażcie osobę lub osoby podejrzane o bycie Impostorem, a następnie naciśnijcie „Odkryj Impostora” i potwierdźcie wybór, aby sprawdzić wszystkie role.',
   },
   {
     step: '06',
     title: 'Punktacja',
     icon: Award,
     accent: 'text-emerald-300',
-    body: 'Po rundzie zaznaczcie zwycięską stronę: jeśli wygrają Obywatele, każdy Obywatel otrzymuje +50 punktów. Jeśli Impostorzy nie zostaną wykryci i wygrają rundę, każdy Impostor zdobywa +100 punktów.',
+    body: 'Po rundzie zaznaczcie zwycięzcę: Obywatele zdobywają po +50 pkt za wykrycie Impostora, Impostorzy po +100 pkt za przetrwanie, a Jester +50 pkt wyłącznie dla siebie, jeśli uda mu się zostać przegłosowanym.',
   },
 ];
 
