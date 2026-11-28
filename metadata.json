@@ -1,0 +1,6 @@
+{
+  "name": "Impostor: Tajne Hasło",
+  "description": "Mobilna gra imprezowa typu Pass & Play w języku polskim. Odkryj swoją kartę, podaj skojarzenie i zdemaskuj Impostora.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
