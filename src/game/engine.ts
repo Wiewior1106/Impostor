@@ -91,11 +91,47 @@ export function normalizeWordKey(word: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-function shuffleItems<T>(items: readonly T[], rng: () => number): T[] {
+const UINT32_RANGE = 0x100000000; // 2^32
+
+/**
+ * Cryptographically uniform integer in [0, max - 1] using rejection sampling
+ * to eliminate modulo bias. Falls back to Math.random only if crypto is unavailable.
+ */
+export function randomInt(max: number): number {
+  const safeMax = Math.floor(max);
+  if (!Number.isFinite(safeMax) || safeMax <= 1) {
+    return 0;
+  }
+  if (
+    typeof globalThis !== 'undefined' &&
+    globalThis.crypto &&
+    typeof globalThis.crypto.getRandomValues === 'function'
+  ) {
+    const limit = UINT32_RANGE - (UINT32_RANGE % safeMax);
+    const buffer = new Uint32Array(1);
+    let value: number;
+    do {
+      globalThis.crypto.getRandomValues(buffer);
+      value = buffer[0];
+    } while (value >= limit);
+    return value % safeMax;
+  }
+  return Math.floor(Math.random() * safeMax);
+}
+
+/**
+ * Unbiased Fisher-Yates shuffle returning a new array (never mutates input).
+ * Uses rejection-sampled crypto randomInt(i + 1) by default.
+ */
+export function fisherYatesShuffle<T>(
+  items: readonly T[],
+  rng?: () => number
+): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
-    const randVal = Math.min(0.9999999, Math.max(0, rng()));
-    const j = Math.floor(randVal * (i + 1));
+    const j = rng
+      ? Math.floor(safeRandomUnit(rng) * (i + 1))
+      : randomInt(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -1073,10 +1109,10 @@ export function pickNextWordPair(
 export function pickRandomIndices(
   totalCount: number,
   pickCount: number,
-  rng: () => number = cryptoRandom
+  rng?: () => number
 ): number[] {
   const indices = Array.from({ length: totalCount }, (_, i) => i);
-  return shuffleItems(indices, rng)
+  return fisherYatesShuffle(indices, rng)
     .slice(0, pickCount)
     .sort((a, b) => a - b);
 }
@@ -1151,14 +1187,15 @@ export function createRound(params: {
     lastPairId = null,
     lastCategoryId = null,
     recentWordKeys = [],
-    rng = cryptoRandom,
-    roleChanceRng = rng,
+    rng,
+    roleChanceRng,
   } = params;
 
   const resolvedNames = resolvePlayerNames(playerNames.length, playerNames);
   const safeImpostorCount = clampImpostorCount(impostorCount, resolvedNames.length);
   const rolesConfig = sanitizeSpecialRolesConfig(specialRolesConfig);
-  const wordRng = params.rng ?? Math.random;
+  const wordRng = rng ?? Math.random;
+  const effectiveRoleChanceRng = roleChanceRng ?? rng ?? cryptoRandom;
 
   const draw: DrawResult = categories
     ? (() => {
@@ -1205,25 +1242,19 @@ export function createRound(params: {
       );
   const { pair } = draw;
 
-  let impostorIndices = pickRandomIndices(
-    resolvedNames.length,
-    safeImpostorCount,
-    rng
-  );
-  const impostorSet = new Set(impostorIndices);
-
-  const availableSlots = shuffleItems(
-    Array.from({ length: resolvedNames.length }, (_, i) => i).filter(
-      (i) => !impostorSet.has(i)
-    ),
+  // Fresh copy of all active players shuffled independently with unbiased Fisher-Yates
+  // (rejection-sampled crypto.getRandomValues). Zero memory, zero weights, zero cooldowns.
+  // Original pass-phone order is preserved via each entry's `index`.
+  const shuffledPlayers = fisherYatesShuffle(
+    resolvedNames.map((name, index) => ({ index, name })),
     rng
   );
 
-  let jesterIndex: number | null = null;
-  let survivorIndex: number | null = null;
-  let paranoidIndex: number | null = null;
-  let sheriffIndex: number | null = null;
-  let minionIndex: number | null = null;
+  // First `safeImpostorCount` slots of the shuffled list belong to the Impostor team
+  const impostorSlotPlayers = shuffledPlayers.slice(0, safeImpostorCount);
+  const remainingPlayers = shuffledPlayers.slice(safeImpostorCount);
+
+  const assignedRoles = new Map<number, PlayerRole>();
 
   // Both Paranoid and Minion replace chosen Impostor slots (never add an extra Impostor).
   // At 2 Impostors, at most 1 replacement can spawn so at least 1 true IMPOSTOR remains.
@@ -1231,113 +1262,81 @@ export function createRound(params: {
   const rolledReplacements: Array<'paranoid' | 'minion'> = [];
   if (
     rolesConfig.paranoid.enabled &&
-    rollSpecialRoleChance(rolesConfig.paranoid.chance, roleChanceRng)
+    rollSpecialRoleChance(rolesConfig.paranoid.chance, effectiveRoleChanceRng)
   ) {
     rolledReplacements.push('paranoid');
   }
   if (
     canEnableMinion(safeImpostorCount) &&
     rolesConfig.minion.enabled &&
-    rollSpecialRoleChance(rolesConfig.minion.chance, roleChanceRng)
+    rollSpecialRoleChance(rolesConfig.minion.chance, effectiveRoleChanceRng)
   ) {
     rolledReplacements.push('minion');
   }
 
   const maxReplacements =
     safeImpostorCount === 1 ? 1 : Math.max(1, safeImpostorCount - 1);
-  const chosenReplacements = shuffleItems(rolledReplacements, rng).slice(
+  const chosenReplacements = fisherYatesShuffle(rolledReplacements, rng).slice(
     0,
     maxReplacements
   );
 
+  // Assign replacement roles and remaining true Impostors sequentially to shuffled impostor slots
+  let impostorCursor = 0;
   for (const replacementRole of chosenReplacements) {
-    if (impostorIndices.length === 0) break;
-    const picked = shuffleItems(impostorIndices, rng)[0];
-    if (replacementRole === 'paranoid') {
-      paranoidIndex = picked;
-    } else {
-      minionIndex = picked;
-    }
-    impostorSet.delete(picked);
-    impostorIndices = impostorIndices.filter((idx) => idx !== picked);
+    if (impostorCursor >= impostorSlotPlayers.length) break;
+    const slotPlayer = impostorSlotPlayers[impostorCursor++];
+    assignedRoles.set(
+      slotPlayer.index,
+      replacementRole === 'paranoid' ? 'PARANOID' : 'MINION'
+    );
+  }
+  while (impostorCursor < impostorSlotPlayers.length) {
+    const slotPlayer = impostorSlotPlayers[impostorCursor++];
+    assignedRoles.set(slotPlayer.index, 'IMPOSTOR');
   }
 
-  // Shuffle remaining non-impostor special roles (excluding replacement roles)
-  const shuffledSpecialOrder = shuffleItems(
+  // Assign rolled non-Impostor special roles sequentially to the rest of the shuffled list
+  const shuffledSpecialOrder = fisherYatesShuffle(
     SPECIAL_ROLE_ORDER.filter((id) => id !== 'minion' && id !== 'paranoid'),
     rng
   );
-
+  let citizenCursor = 0;
   for (const roleId of shuffledSpecialOrder) {
-    if (availableSlots.length === 0) break;
+    if (citizenCursor >= remainingPlayers.length) break;
 
     const setting = rolesConfig[roleId];
     if (!setting?.enabled) continue;
+    if (!rollSpecialRoleChance(setting.chance, effectiveRoleChanceRng)) continue;
 
-    if (!rollSpecialRoleChance(setting.chance, roleChanceRng)) continue;
-
-    const assignedIndex = availableSlots.pop()!;
-    if (roleId === 'jester') jesterIndex = assignedIndex;
-    else if (roleId === 'survivor') survivorIndex = assignedIndex;
-    else if (roleId === 'sheriff') sheriffIndex = assignedIndex;
+    const slotPlayer = remainingPlayers[citizenCursor++];
+    if (roleId === 'jester') assignedRoles.set(slotPlayer.index, 'JESTER');
+    else if (roleId === 'survivor') assignedRoles.set(slotPlayer.index, 'SURVIVOR');
+    else if (roleId === 'sheriff') assignedRoles.set(slotPlayer.index, 'SHERIFF');
   }
 
+  // Rebuild players array in original pass-phone order (0, 1, ..., N - 1)
   const players: AssignedPlayer[] = resolvedNames.map((name, index) => {
-    if (impostorSet.has(index)) {
-      return {
-        index,
-        name,
-        role: 'IMPOSTOR',
-        word: pair.hasloImpostora,
-      };
-    }
-    if (paranoidIndex === index) {
-      return {
-        index,
-        name,
-        role: 'PARANOID',
-        word: pair.hasloImpostora,
-      };
-    }
-    if (minionIndex === index) {
-      return {
-        index,
-        name,
-        role: 'MINION',
-        word: '',
-      };
-    }
-    if (sheriffIndex === index) {
-      return {
-        index,
-        name,
-        role: 'SHERIFF',
-        word: pair.hasloGraczy,
-      };
-    }
-    if (jesterIndex === index) {
-      return {
-        index,
-        name,
-        role: 'JESTER',
-        word: pair.hasloGraczy,
-      };
-    }
-    if (survivorIndex === index) {
-      return {
-        index,
-        name,
-        role: 'SURVIVOR',
-        word: pair.hasloGraczy,
-      };
-    }
-    return {
-      index,
-      name,
-      role: 'CITIZEN',
-      word: pair.hasloGraczy,
-    };
+    const role: PlayerRole = assignedRoles.get(index) ?? 'CITIZEN';
+    const word =
+      role === 'IMPOSTOR' || role === 'PARANOID'
+        ? pair.hasloImpostora
+        : role === 'MINION'
+        ? ''
+        : pair.hasloGraczy;
+    return { index, name, role, word };
   });
+
+  const impostorIndices = players
+    .filter((p) => p.role === 'IMPOSTOR')
+    .map((p) => p.index);
+  const paranoidIndex =
+    players.find((p) => p.role === 'PARANOID')?.index ?? null;
+  const minionIndex = players.find((p) => p.role === 'MINION')?.index ?? null;
+  const sheriffIndex = players.find((p) => p.role === 'SHERIFF')?.index ?? null;
+  const jesterIndex = players.find((p) => p.role === 'JESTER')?.index ?? null;
+  const survivorIndex =
+    players.find((p) => p.role === 'SURVIVOR')?.index ?? null;
 
   return {
     round: {

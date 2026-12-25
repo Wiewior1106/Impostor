@@ -10,6 +10,7 @@ import {
   clampImpostorCount,
   clampPlayerCount,
   createRound,
+  fisherYatesShuffle,
   formatTimerMMSS,
   getEligibleCategories,
   getMaxImpostors,
@@ -18,6 +19,7 @@ import {
   pickCategoryThenWordPair,
   pickNextWordPair,
   pickTwoStageWordPair,
+  randomInt,
   resolveImpostorGuessMiss,
   resolvePlayerNames,
   resolveSheriffShot,
@@ -1103,5 +1105,49 @@ test('getRecommendedRoleChances and resolveSpecialRolesConfigForMode scale accur
     customConfig,
   });
   assert.deepEqual(customResolved, customConfig);
+});
+
+test('randomInt, fisherYatesShuffle, and createRound assign roles uniformly and independently while preserving pass-phone order', () => {
+  for (let i = 0; i < 200; i++) {
+    const val = randomInt(7);
+    assert.ok(Number.isInteger(val) && val >= 0 && val < 7);
+  }
+  assert.equal(randomInt(1), 0);
+
+  const original = [0, 1, 2, 3, 4];
+  const shuffled = fisherYatesShuffle(original);
+  assert.deepEqual(original, [0, 1, 2, 3, 4]);
+  assert.deepEqual([...shuffled].sort((a, b) => a - b), [0, 1, 2, 3, 4]);
+
+  const pool = buildPoolFromCategories(SAMPLE_CATEGORIES);
+  const names = ['Ala', 'Bartek', 'Celina', 'Dawid'];
+  const counts = [0, 0, 0, 0];
+  const rounds = 4000;
+
+  for (let r = 0; r < rounds; r++) {
+    const { round } = createRound({
+      roundNumber: r + 1,
+      playerNames: names,
+      impostorCount: 1,
+      pool,
+      usedPairIds: [],
+    });
+    // Pass-phone order must always match original indices and names
+    assert.deepEqual(
+      round.players.map((p) => p.index),
+      [0, 1, 2, 3]
+    );
+    assert.deepEqual(
+      round.players.map((p) => p.name),
+      names
+    );
+    assert.equal(round.impostorIndices.length, 1);
+    counts[round.impostorIndices[0]] += 1;
+  }
+
+  // Expected: 1000 each (25%); check generous sanity band [800, 1200] (std dev ~27.4)
+  for (const c of counts) {
+    assert.ok(c >= 800 && c <= 1200, `Unexpected distribution count: ${c}`);
+  }
 });
 

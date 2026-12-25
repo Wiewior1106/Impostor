@@ -253,7 +253,7 @@ export const BAZA_HASEL: CategoryDefinition[] = [
       { hasloGraczy: 'Restauracja', hasloImpostora: 'Rezerwacja' },
       { hasloGraczy: 'Biedronka', hasloImpostora: 'Paleta' },
       { hasloGraczy: 'Hotel', hasloImpostora: 'Ręcznik' },
-      { hasloGraczy: 'Muzeum', hasloImpostora: 'Kapcie' },
+      { hasloGraczy: 'Muzeum', hasloImpostora: 'Historia' },
       { hasloGraczy: 'ZOO', hasloImpostora: 'Szyba' },
       { hasloGraczy: 'Energylandia', hasloImpostora: 'Przeciążenia' },
       { hasloGraczy: 'Dworzec', hasloImpostora: 'Megafon' },
